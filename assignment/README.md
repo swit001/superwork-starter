@@ -8,8 +8,9 @@
 
 **제출 마감:** `<강사가 안내합니다>` — 제출 방법과 체크리스트는 [`../README.ko.md`](../README.ko.md#5-제출) (English: [`../README.md`](../README.md#5-submit))
 
-**제출 방법:** `npm run package`로 만든 ZIP(`submission/<world-id>-<version>-submission.zip`)을 강사가 안내하는 제출 링크로 보냅니다.
-GitHub 공개 저장소, 강사 collaborator 초대, Superwork 로그인이나 Studio 접근은 필요하지 않습니다.
+**제출 방법 (Cohort 3):** 여러분의 **비공개 GitHub 저장소**에 push → `npm run check`(`READY TO SUBMIT ✓`) → 태그 `submission-1` →
+강사를 collaborator(Read)로 초대 → 제출 링크로 저장소 URL과 태그를 보냅니다. GitHub를 쓸 수 없으면 `npm run package`의 ZIP으로 제출합니다.
+Superwork 로그인이나 Studio 접근은 필요하지 않습니다. 트랙(Architect / Builder)과 관계없이 제출물은 같습니다.
 제출 시 동의 사항(리뷰를 위한 사용, 그리고 참가자 · 소속 회사 · 고객 · 개인을 합리적으로 특정할 수 없게 익명화 · 일반화된 학습 내용의 활용)은 [`../README.ko.md`](../README.ko.md#5-제출)와 [`../LICENSE`](../LICENSE) 7조를 확인하세요.
 
 > **⚠️ 민감정보 주의**
@@ -32,6 +33,7 @@ GitHub 공개 저장소, 강사 collaborator 초대, Superwork 로그인이나 S
 | 8 | 수정(FIX) | `world.yaml`, `break-fix.md` | 무엇을 어떤 규칙으로 바꿨는가 |
 | 9 | 재판정(RE-RUN) | `break-fix.md`, `../evidence/` | 같은 시나리오 · 수정 후 validate 결과 · 새 예상 판정 |
 | 10 | 회고 | `reflection.md` | 짧게 |
+| 11 | 에이전트 협업 | `agent-collaboration.md`, `../world.yaml`, `../scenarios/` | 에이전트 principal 1개 이상 · 사람만 하는 최종 결정 1개 · 만든 이가 자기 결과를 확인/승인하지 못하게 하는 guard · 그것을 시험하는 공격 시나리오 |
 
 > 공격 시나리오가 처음부터 막혀 있었다면(DENY) 그것도 좋은 결과입니다 — 어떤 규칙이 막았는지 기록하세요.
 > 단, FIX 단계를 위해 **빈틈 하나**는 찾아서 고쳐 보세요 (다른 공격 시나리오여도 됩니다).
@@ -44,10 +46,12 @@ GitHub 공개 저장소, 강사 collaborator 초대, Superwork 로그인이나 S
 4. `modeling-decisions.md` — 모델링 중 애매했던 결정 기록
 5. `../seed.yaml` + `../scenarios/` — 시작 레코드와 시나리오 작성, desk-check
 6. `break-fix.md` — BEFORE → FIX → AFTER
-7. `reflection.md` → 제출 체크리스트(`../README.md`)
+7. `agent-collaboration.md` — 에이전트와 사람의 역할, 사람만 하는 결정, 직무 분리
+8. `reflection.md` → 제출 체크리스트(`../README.ko.md`) · 리뷰 기준(`../docs/review-criteria.md`)
 
 ## 리뷰에서 일어나는 일
 
-강사가 여러분의 저장소를 Superwork Studio로 가져와 여러분의 시나리오를 실제 Runtime으로 실행합니다.
+강사가 여러분의 World를 강사의 Superwork 조직(실제 제품)으로 가져와 Living World · Ontology · Dynamics로 열고, 여러분의 시나리오를 실제 Runtime으로 실행합니다.
+원본 제출물은 그대로 보존되고, 강사가 제안하는 개선은 원본과 구분해 나란히 비교합니다.
 여러분이 예측한 판정과 실제 판정을 비교하고, 다른 부분이 있으면 그 이유를 함께 봅니다 —
 **예측이 틀린 것은 감점이 아니라 가장 좋은 학습 재료입니다.** 예측의 이유를 분명히 써 두세요.

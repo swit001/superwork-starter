@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // npm run package — builds submission/<world-id>-<version>-submission.zip from this repository.
+// npm run check   — the same checks (validation, submission-info, allowlist, secrets) without writing a ZIP: run it before you push your
+//                   repository for a GitHub submission (Cohort 3 edition).
 //
 // 1. Validates world.yaml with the installed superwork CLI and stops if it is not ready.
 // 2. Collects a fixed allowlist of files (nothing else is ever included).
@@ -15,6 +17,8 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
+const CHECK_ONLY = process.argv.includes("--check");
+const EDITION = "cohort3-3.0.0";
 const fail = (msg) => { console.error(`\n✗ ${msg}\n`); process.exit(1); };
 
 // ── 1. validation through the installed CLI ─────────────────────────────────
@@ -58,6 +62,12 @@ const participant = String(info.participant ?? "").trim(), github = String(info.
 if (!participant) fail("Fill in your name in submission-info.json (\"participant\").");
 const aiAssistedReview = String(info.aiAssistedReview ?? "").trim().toLowerCase();
 if (!["yes", "no"].includes(aiAssistedReview)) fail("Answer \"aiAssistedReview\" in submission-info.json with \"yes\" or \"no\" (README, section 5).");
+const track = String(info.track ?? "").trim().toLowerCase();
+if (!["architect", "builder"].includes(track)) fail("Choose your track in submission-info.json: \"track\": \"architect\" or \"builder\" (README, section 1).");
+const cohortSharing = String(info.cohortSharing ?? "").trim().toLowerCase();
+if (!["yes", "no"].includes(cohortSharing)) fail("Answer \"cohortSharing\" in submission-info.json with \"yes\" or \"no\" (README, section 5).");
+const repository = String(info.repository ?? "").trim();
+if (repository !== "" && !/^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+\/?$/.test(repository)) fail("\"repository\" in submission-info.json must look like https://github.com/<you>/<repo> (or stay empty for a ZIP submission).");
 
 // ── 3. the allowlist ────────────────────────────────────────────────────────
 const ROOT_FILES = ["world.yaml", "seed.yaml", "README.md", "SUBMISSION.md", ".superwork/schema-version"];
@@ -104,9 +114,13 @@ for (const f of files) {
 // ── 5. manifest ─────────────────────────────────────────────────────────────
 const lineOf = (label) => (summaryText.match(new RegExp(`^${label}\\s+(PASS|FAIL\\S*)\\s*$`, "m")) ?? [])[1] ?? null;
 const manifest = {
-  format: "superwork-starter-submission/1",
+  format: "superwork-starter-submission/2",
+  edition: EDITION,
   participant,
   github: github || null,
+  repository: repository || null,
+  track,
+  cohortSharing,
   aiAssistedReview: aiAssistedReview,
   world: { id: worldId, version: worldVersion, spec: String(exported.spec) },
   counts: { entities: exported.entities, states: exported.states, transitions: exported.transitions, constraints: exported.constraints },
@@ -115,6 +129,12 @@ const manifest = {
   note: "Validation shows the World follows the language. It does not show the rules are right; the scenarios are your desk-check predictions.",
   files: entries.map((e) => ({ path: e.path, bytes: e.data.length, sha256: e.sha256 })),
 };
+if (CHECK_ONLY) {
+  console.log(summaryText);
+  console.log(`\n✓ READY TO SUBMIT — ${worldId} ${worldVersion} · ${entries.length} files · track ${track} · ${EDITION}`);
+  console.log(repository ? `  GitHub submission: push, then send ${repository} (README, section 5).` : "  ZIP submission: run npm run package (README, section 5).");
+  process.exit(0);
+}
 const manifestBuf = Buffer.from(JSON.stringify(manifest, null, 2) + "\n", "utf8");
 const summaryBuf = Buffer.from(summaryText + "\n", "utf8");
 const all = [

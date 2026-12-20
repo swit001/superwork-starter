@@ -1,4 +1,4 @@
-# Superwork World Starter, Cohort 2 Edition
+# Superwork World Starter, Cohort 3 Edition (v3.0.0)
 
 > **AI proposes. World decides. Runtime commits.**
 
@@ -10,10 +10,14 @@ In this repository you model **one piece of your own work as a World**: what exi
 and who may do that (Transitions), and what must never happen (Constraints). Then you try to break it, fix it with World rules, and
 record why you decided what you decided.
 
-- **You need:** Node.js 20 or newer, Git, a GitHub account, a text editor. An AI coding tool (Claude Code, Cursor, Copilot, …) is optional.
+- **You need:** Node.js 20 or newer, Git, a GitHub account, a text editor. An AI coding tool (Claude Code, Codex, Cursor, Copilot, …) is optional.
+- **Two tracks, one result:** **Architect** (no coding background — natural language and an AI coding tool) · **Builder** (works on the YAML and
+  tools directly and may extend them). Both submit the same thing: one importable `world.yaml`, scenarios and your decision notes.
 - **You do not need:** a Superwork account, a login, an invitation or access to Superwork Studio. **The whole homework runs on your computer.**
 - **Execution happens at the review.** This kit validates your World and you desk-check your scenarios by hand. At your 1:1 review the
-  instructor imports your submission into the Superwork Runtime, runs the same scenarios and compares the results with your predictions.
+  instructor imports your submission into the **actual Superwork product** (the instructor's Superwork Organization), runs the same scenarios
+  and compares the results with your predictions. Imported Worlds are shared with Cohort 3 so participants learn from one another
+  (only the World's owner and the instructor modify, run or approve).
 
 **Submission deadline:** `<announced by the instructor>` · **Submission link:** `<announced by the instructor>`
 
@@ -26,7 +30,7 @@ record why you decided what you decided.
 ## 0. Set up (10 minutes)
 
 ```bash
-git clone https://github.com/swit001/superwork-starter.git my-world
+git clone --branch cohort3-v3.0.0 https://github.com/swit001/superwork-starter.git my-world
 cd my-world
 npm install
 npm run validate          # the template must pass as it is: "Your world has no issues. ✓"
@@ -34,8 +38,15 @@ npm run validate          # the template must pass as it is: "Your world has no 
 
 Check your tools first if something fails: `node --version` (20 or newer), `git --version`. See [Troubleshooting](#7-troubleshooting).
 
-Want to keep your work on GitHub? Create an empty repository in your account and push to it
-(`git remote set-url origin <your repository URL>` then `git push -u origin main`). A private repository is fine; the submission is a ZIP.
+Create a **private repository** in your account and push your work to it — it becomes your submission repository:
+
+```bash
+git checkout -b main                                   # you cloned a tag, so start a main branch
+git remote set-url origin https://github.com/<you>/<repository>.git
+git push -u origin main
+```
+
+The repository stays yours. At submission you invite the instructor as a collaborator (Read is enough; see [Submit](#5-submit)).
 
 ---
 
@@ -48,9 +59,11 @@ Want to keep your work on GitHub? Create an empty repository in your account and
 | `npm run explain -- <topic>` | Language help. Topics: `states`, `transitions`, `constraints`, `expressions` |
 | `npm run export` | Writes a normalized copy and `summary.json` to `dist/` |
 | `npm run evidence` | Saves the summary to `evidence/validate-summary.txt` |
-| `npm run package` | Validates, then builds your submission ZIP in `submission/` (see [Submit](#5-submit)) |
+| `npm run check` | Pre-submission check: validation, `submission-info.json`, included files, secret scan. Ends with `READY TO SUBMIT ✓` |
+| `npm run package` | (ZIP submission) the same checks, then builds your submission ZIP in `submission/` (see [Submit](#5-submit)) |
 
-The tools are the published packages `@superwork/cli` 1.1.1 and `@superwork/world-spec` 1.1.1 (pinned in `package.json`).
+The tools are the published packages `@superwork/cli` 1.1.1 and `@superwork/world-spec` 1.1.1 (pinned exactly in `package.json`; language
+`superwork.world/v1`). They do not change during Cohort 3.
 The last summary line, `READY FOR STUDIO IMPORT ✓`, means your file is in the format the instructor can import. You do not import anything yourself.
 
 **What validate checks:** the structure, references, transitions and constraint expressions of `world.yaml`.
@@ -86,7 +99,7 @@ Language reference: [`docs/world-dsl.md`](docs/world-dsl.md). Concepts: [`docs/c
 | **Commit and audit** | On ALLOW the record moves to the `to` state; that new state is where the next step starts. Write each step's reason in `because:`; together they are your audit trail | your scenarios |
 | **Runtime loop** | Chain steps on one record: propose → decide → commit → next proposal | your scenarios |
 | **BREAK → FIX** | Write an adversarial scenario that tries to make a forbidden thing happen. If it would be allowed, fix the World rules, validate, predict again | `scenarios/adversarial.yaml`, `assignment/break-fix.md` |
-| **Multi-agent collaboration** | Give agents and people different roles: one drafts, another checks, a person approves. Guards keep the maker from being the checker | [`examples/mini-agentic-world/`](examples/mini-agentic-world/) |
+| **Agent collaboration (required)** | Give agents and people different roles: one drafts, another checks, a person takes the final decision. Guards keep the maker from checking or approving | [`assignment/agent-collaboration.md`](assignment/agent-collaboration.md), [`examples/mini-agentic-world/`](examples/mini-agentic-world/) |
 | **Mini Agentic World** | Put it together: your World, your seed records, at least one happy path and one adversarial scenario | your repository |
 
 Scenarios are **predictions**. Never write that a scenario "ran" or "passed". At the review, the instructor runs exactly your `record`,
@@ -125,61 +138,62 @@ AGENTS.md                   rules for your AI coding tool
 
 ## 5. Submit
 
-1. Fill in `submission-info.json`: `"participant"` (your name as the instructor knows you), optionally `"github"` (your handle), and
-   `"aiAssistedReview"`: `"yes"` or `"no"` (see *Consent* below).
+**Default: GitHub submission** (Cohort 3)
+
+1. Fill in `submission-info.json`: `"participant"` (the name the instructor knows), `"github"` (your handle), `"repository"`
+   (`https://github.com/<you>/<repository>`), `"track"` (`"architect"` or `"builder"`), `"cohortSharing"` (`"yes"` or `"no"`, see *Consent*)
+   and `"aiAssistedReview"` (`"yes"` or `"no"`, see *Consent*).
 2. Give your World its own `world.id` (not `my-world`) and set `world.version`.
-3. Run:
+3. Check — it must end with `READY TO SUBMIT ✓`:
 
    ```bash
-   npm run package
+   npm run check
    ```
+4. Commit, push and tag the submission:
 
-   It validates first and stops if the World is not ready, or if a file looks like it holds a secret. It writes
-   `submission/<world-id>-<version>-submission.zip` and prints its SHA-256.
-4. Send that ZIP through the submission link. Nothing is uploaded by the script.
+   ```bash
+   git add -A && git commit -m "Cohort 3 submission"
+   git tag submission-1 && git push origin main --tags
+   ```
+5. In your GitHub repository, **Settings → Collaborators**: invite the instructor's account (announced by the instructor); Read is enough.
+6. Send the repository URL and the tag (`submission-1`) through the submission link. To resubmit, tag `submission-2` and send it again.
 
-**What is in the ZIP** (one folder `<world-id>-<version>/`):
+The instructor reviews exactly the commit your tag points to. You always own the repository and decide its visibility.
 
-| Part | Files |
-|---|---|
-| World source | `world.yaml`, `seed.yaml`, `.superwork/schema-version` |
-| Your reasoning and predictions | `assignment/`, `scenarios/` |
-| Validation result | `validation-summary.txt` (made by the packager), your `evidence/` |
-| Submission metadata | `SUBMISSION.json`: your name, World id/version/spec, tool versions, file list with SHA-256 |
+**Alternative: ZIP submission** — if you cannot use GitHub, run `npm run package` and send `submission/<world-id>-<version>-submission.zip`
+through the submission link (same checks; prints its SHA-256). The ZIP holds only `world.yaml`, `seed.yaml`, `.superwork/schema-version`,
+`assignment/`, `scenarios/`, `evidence/`, `SUBMISSION.json` (name, track, World id/version/spec, tool versions, per-file SHA-256) and
+`validation-summary.txt`.
 
-Only these folders and files are included; `node_modules/`, `.git/`, `.env` files and anything else are never packaged.
-The same files always give a byte-identical ZIP, so you and the instructor can compare the SHA-256.
-
-**Review results are not part of your submission.** The instructor's assessment is created later, in the review, from your ZIP.
-
-**Several Worlds?** Each World is its own submission. A different `world.id` gives a different ZIP name and is reviewed independently.
-A new version of the same World keeps its `world.id` and raises `world.version`.
+**More than one World?** Submit each separately. A new version of the same World keeps `world.id` and raises `world.version`.
 
 ### Checklist
 
-- [ ] `npm run validate` reports no issues
-- [ ] `assignment/world-fit.md`: why this work needs a World Model (3 to 6 sentences)
-- [ ] `assignment/entity-decisions.md`: at least 3 final Entities and at least 2 concepts that are *not* Entities, each with a reason
-- [ ] `assignment/modeling-decisions.md`: at least 2 ambiguous decisions (alternatives, choice, reason, ESTC impact)
-- [ ] `scenarios/happy-path.yaml` and `scenarios/adversarial.yaml` with predictions and reasons
-- [ ] `assignment/break-fix.md`: BEFORE → FIX → AFTER on the same scenario
+- [ ] `npm run validate` has no issues
+- [ ] `assignment/world-fit.md`: 3–6 sentences on why this work needs a World Model
+- [ ] `assignment/entity-decisions.md`: at least 3 final Entities, at least 2 concepts that are *not* Entities, each with a reason
+- [ ] `assignment/modeling-decisions.md`: at least 2 ambiguous decisions (alternatives · choice · reason · ESTC impact)
+- [ ] `assignment/agent-collaboration.md`: participant table, answers, agent scenarios
+- [ ] `scenarios/happy-path.yaml`, `scenarios/adversarial.yaml`: predictions and reasons (including an agent trying to approve its own result)
+- [ ] `assignment/break-fix.md`: BEFORE → FIX → AFTER for the same scenario
 - [ ] `evidence/`: validate results before and after the fix
 - [ ] `assignment/reflection.md`
 - [ ] no sensitive information
-- [ ] `npm run package` succeeded and you sent the ZIP
+- [ ] `npm run check` → `READY TO SUBMIT ✓`; pushed, tagged, instructor invited, link sent
 
-The assignment files are written in Korean; answer in Korean or English. Details: [`assignment/README.md`](assignment/README.md).
+Requirements: [`assignment/README.md`](assignment/README.md) · Review criteria: [`docs/review-criteria.md`](docs/review-criteria.md).
 
-**Consent when you submit.** By submitting you agree that the instructor reviews your submission, imports it into a private Superwork
-Studio environment to validate, run, test and analyze it, and shows and discusses it with you in a
-1:1 review. You keep ownership of your original work. Anonymized, generalized learnings that cannot reasonably identify you, your
-company, customers or any person may be used to improve Superwork, for education and research. Original submissions are not published.
-Details: [`LICENSE`](LICENSE) section 7.
+**Consent.** By submitting, you agree that the instructor reviews your submission, imports it into the instructor's Superwork Organization
+(a private product environment) to validate, run, test and analyse it, and shows and discusses it with you at the review. With
+`"cohortSharing": "yes"`, the imported World (definition, example data, scenarios, decision notes) can be read by Cohort 3 participants in that
+Organization so they learn from one another — only its owner and the instructor modify, run or approve it. With `"no"`, only the instructor
+sees it. You keep ownership of your original work. Learnings that are anonymized and generalized so that you, your employer, customers or
+individuals cannot reasonably be identified may be used to improve Superwork, for teaching and for research. The original submission is never
+published. Full terms: [`LICENSE`](LICENSE), section 7.
 
-**AI-assisted review (your choice).** With `"aiAssistedReview": "yes"`, the instructor may also analyze the files in your ZIP with an AI
-model from an external provider (under the provider's commercial API terms; your files are not used to train the model). The AI only
-proposes findings; the instructor decides the assessment. With `"no"`, your World is reviewed without any AI analysis. Your answer is
-recorded in `SUBMISSION.json`.
+**AI-assisted review (optional).** With `"aiAssistedReview": "yes"`, the instructor may also analyse your files with an external provider's AI
+model (under the provider's commercial API terms; your files are not used to train models). The AI only proposes findings; the instructor
+decides. With `"no"`, the review uses no AI analysis.
 
 ---
 

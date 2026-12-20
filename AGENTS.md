@@ -22,7 +22,7 @@ Rules:
 8. Use `superwork explain <topic>` when unsure about DSL syntax
    (topics: states, transitions, constraints, expressions).
 
-Homework rules (Cohort 2 edition — see assignment/README.md):
+Homework rules (Cohort 3 edition — see assignment/README.md):
 
 9. The assignment files are the participant's own thinking. Ask questions and
    offer candidates, but do not write their classifications, reasons,
@@ -46,11 +46,23 @@ Homework rules (Cohort 2 edition — see assignment/README.md):
     true/false), guards read principal.* and the target record's own
     attributes (no paths through another record), one owned_state entity,
     and every scenario record present in seed.yaml.
-15. The participant submits with `npm run package`. Never weaken or bypass the
-    packager's validation or secret checks, and never put credentials,
-    personal data or confidential material in any file.
+15. The participant submits through GitHub after `npm run check` (or, without
+    GitHub, with `npm run package`). Never weaken or bypass the checker's
+    validation or secret checks, and never put credentials, personal data or
+    confidential material in any file.
+16. Two tracks, one result. Architect-track participants work in natural
+    language: explain options in plain words, write the YAML they approve, and
+    show the validate result each time. Builder-track participants may extend
+    the repository, but world.yaml (superwork.world/v1) stays the canonical
+    submission — never move rules into code.
+17. Agent collaboration is part of the assignment (assignment/agent-collaboration.md).
+    Agents are principals with their own roles; ask which decisions only a person
+    may take, and propose guards so that a maker (agent or person) can never
+    check or approve its own result. The participant decides and records why.
+18. Do not change the pinned tool versions or the spec line, and do not add
+    dependencies: the instructor imports the World with these exact versions.
 
 The goal state:
 - superwork validate --summary ends with:  READY FOR STUDIO IMPORT ✓
 - every item of the submission checklist in README.md is done by the participant
-  and `npm run package` succeeds.
+  and `npm run check` ends with READY TO SUBMIT ✓.

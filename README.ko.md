@@ -1,4 +1,4 @@
-# Superwork World Starter, Cohort 2 Edition
+# Superwork World Starter, Cohort 3 Edition (v3.0.0)
 
 > **AI proposes. World decides. Runtime commits.** — AI는 제안하고, World가 판정하고, Runtime이 커밋합니다.
 
@@ -10,10 +10,13 @@ English: [README.md](README.md)
 무엇이 그것을 바꾸고 누가 할 수 있는가(Transition), 무엇이 절대 일어나면 안 되는가(Constraint)를 정하고,
 스스로 깨뜨려 보고, World 규칙으로 고치고, 왜 그렇게 결정했는지 기록합니다.
 
-- **필요한 것:** Node.js 20 이상, Git, GitHub 계정, 텍스트 편집기. AI 코딩 도구(Claude Code, Cursor, Copilot 등)는 선택입니다.
+- **필요한 것:** Node.js 20 이상, Git, GitHub 계정, 텍스트 편집기. AI 코딩 도구(Claude Code, Codex, Cursor, Copilot 등)는 선택입니다.
+- **두 가지 트랙, 같은 결과물:** **Architect**(개발 경험 없이 자연어와 AI 코딩 도구로) · **Builder**(직접 YAML과 도구를 다루고 확장).
+  어느 트랙이든 최종 제출물은 같습니다: 가져올 수 있는(importable) `world.yaml` 하나와 시나리오, 그리고 여러분의 결정 기록.
 - **필요 없는 것:** Superwork 계정, 로그인, 초대, Superwork Studio 접근. **숙제 전체가 여러분의 컴퓨터에서 끝납니다.**
 - **실행은 리뷰에서 합니다.** 이 키트는 World를 검증하고, 시나리오는 여러분이 손으로 판정(desk-check)합니다.
-  1:1 리뷰에서 강사가 제출물을 Superwork Runtime으로 가져와 같은 시나리오를 실행하고, 여러분의 예측과 함께 비교합니다.
+  리뷰에서 강사가 제출물을 **실제 Superwork 제품**(강사의 Superwork 조직)으로 가져와 같은 시나리오를 실행하고, 여러분의 예측과 함께 비교합니다.
+  가져온 World는 Cohort 3 참가자들이 서로 보고 배울 수 있게 공유됩니다(수정 · 실행 · 승인은 World 소유자와 강사만).
 
 **제출 마감:** `<강사가 안내합니다>` · **제출 링크:** `<강사가 안내합니다>`
 
@@ -25,7 +28,7 @@ English: [README.md](README.md)
 ## 0. 시작하기 (10분)
 
 ```bash
-git clone https://github.com/swit001/superwork-starter.git my-world
+git clone --branch cohort3-v3.0.0 https://github.com/swit001/superwork-starter.git my-world
 cd my-world
 npm install
 npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Your world has no issues. ✓"
@@ -33,8 +36,15 @@ npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Y
 
 실패하면 먼저 도구를 확인하세요: `node --version`(20 이상), `git --version`. [문제 해결](#7-문제-해결) 참고.
 
-작업을 GitHub에 보관하려면 여러분 계정에 빈 저장소를 만들고 push 하세요
-(`git remote set-url origin <여러분의 저장소 URL>` 후 `git push -u origin main`). 비공개 저장소여도 됩니다. 제출은 ZIP으로 합니다.
+여러분 계정에 **비공개(Private) 저장소**를 하나 만들고 작업을 push 하세요 — 이것이 제출 저장소가 됩니다:
+
+```bash
+git checkout -b main                                   # 태그에서 받았으므로 main 브랜치를 새로 만듭니다
+git remote set-url origin https://github.com/<여러분>/<저장소>.git
+git push -u origin main
+```
+
+저장소는 여러분 소유로 남습니다. 제출할 때 강사를 collaborator(읽기 권한이면 충분)로 초대합니다 ([5. 제출](#5-제출)).
 
 ---
 
@@ -47,9 +57,11 @@ npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Y
 | `npm run explain -- <topic>` | 언어 도움말. 주제: `states`, `transitions`, `constraints`, `expressions` |
 | `npm run export` | 정규화한 사본과 `summary.json`을 `dist/`에 씁니다 |
 | `npm run evidence` | 요약을 `evidence/validate-summary.txt`로 저장합니다 |
-| `npm run package` | 검증한 뒤 제출 ZIP을 `submission/`에 만듭니다 ([제출](#5-제출) 참고) |
+| `npm run check` | 제출 전 점검: 검증 · `submission-info.json` · 포함 파일 · 비밀값 검사. 끝에 `READY TO SUBMIT ✓` |
+| `npm run package` | (ZIP 제출 시) 같은 점검 후 제출 ZIP을 `submission/`에 만듭니다 ([제출](#5-제출) 참고) |
 
-도구는 공개 배포된 `@superwork/cli` 1.1.1과 `@superwork/world-spec` 1.1.1입니다(`package.json`에 고정).
+도구는 공개 배포된 `@superwork/cli` 1.1.1과 `@superwork/world-spec` 1.1.1입니다(`package.json`에 정확한 버전으로 고정, 언어는 `superwork.world/v1`).
+Cohort 3 동안 이 버전은 바뀌지 않습니다.
 요약의 마지막 줄 `READY FOR STUDIO IMPORT ✓`는 강사가 가져올 수 있는 형식이라는 뜻입니다. 여러분이 직접 가져올 것은 없습니다.
 
 **validate가 확인하는 것:** `world.yaml`의 구조 · 참조 · transition · constraint 표현식.
@@ -85,7 +97,7 @@ npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Y
 | **Commit과 감사 기록** | ALLOW면 레코드가 `to` 상태로 갑니다. 다음 step은 거기서 시작합니다. step마다 이유를 `because:`에 쓰면 그것이 감사 기록입니다 | 여러분의 시나리오 |
 | **Runtime loop** | 한 레코드에 step을 잇습니다: 제안 → 판정 → 커밋 → 다음 제안 | 여러분의 시나리오 |
 | **BREAK → FIX** | 금지된 일을 일으키려는 공격 시나리오를 씁니다. 허용된다면 World 규칙을 고치고, 다시 검증하고, 다시 예측합니다 | `scenarios/adversarial.yaml`, `assignment/break-fix.md` |
-| **멀티 에이전트 협업** | 에이전트와 사람에게 다른 역할을 줍니다: 하나는 초안, 다른 하나는 확인, 사람이 승인. Guard가 만든 이가 확인하지 못하게 합니다 | [`examples/mini-agentic-world/`](examples/mini-agentic-world/) |
+| **에이전트 협업 (필수)** | 에이전트와 사람에게 다른 역할을 줍니다: 하나는 초안, 다른 하나는 확인, 사람이 최종 결정. Guard가 만든 이가 확인 · 승인하지 못하게 합니다 | [`assignment/agent-collaboration.md`](assignment/agent-collaboration.md), [`examples/mini-agentic-world/`](examples/mini-agentic-world/) |
 | **Mini Agentic World** | 모두 합칩니다: 여러분의 World, seed 레코드, 정상 시나리오와 공격 시나리오 각각 하나 이상 | 여러분의 저장소 |
 
 시나리오는 **예측**입니다. 시나리오가 "실행됐다", "통과했다"고 쓰지 마세요. 리뷰에서 강사가 여러분의 `record`, `as`, `transition`
@@ -124,35 +136,35 @@ AGENTS.md                   AI 코딩 도구의 작업 규칙
 
 ## 5. 제출
 
-1. `submission-info.json`을 채웁니다: `"participant"`(강사가 아는 이름), 선택으로 `"github"`(핸들), 그리고
-   `"aiAssistedReview"`: `"yes"` 또는 `"no"`(아래 *동의 사항* 참고).
+**기본: GitHub 제출** (Cohort 3)
+
+1. `submission-info.json`을 채웁니다:
+   - `"participant"`: 강사가 아는 이름 · `"github"`: GitHub 핸들 · `"repository"`: `https://github.com/<여러분>/<저장소>`
+   - `"track"`: `"architect"` 또는 `"builder"`
+   - `"cohortSharing"`: `"yes"` 또는 `"no"` — 가져온 World를 Cohort 3 참가자들과 공유해 서로 배울지 (아래 *동의 사항*)
+   - `"aiAssistedReview"`: `"yes"` 또는 `"no"` (아래 *동의 사항*)
 2. World에 고유한 `world.id`(`my-world`가 아닌)를 주고 `world.version`을 정합니다.
-3. 실행:
+3. 점검합니다 — 끝에 `READY TO SUBMIT ✓`가 나와야 합니다:
 
    ```bash
-   npm run package
+   npm run check
    ```
+4. commit 하고 push 합니다. 그리고 제출 시점을 태그로 남깁니다:
 
-   먼저 검증하고, World가 준비되지 않았거나 비밀값처럼 보이는 파일이 있으면 멈춥니다.
-   `submission/<world-id>-<version>-submission.zip`을 만들고 SHA-256을 출력합니다.
-4. 그 ZIP을 제출 링크로 보냅니다. 스크립트는 아무것도 업로드하지 않습니다.
+   ```bash
+   git add -A && git commit -m "Cohort 3 submission"
+   git tag submission-1 && git push origin main --tags
+   ```
+5. GitHub 저장소 **Settings → Collaborators**에서 강사 계정(강사가 안내)을 초대합니다(Read 권한이면 충분).
+6. 제출 링크로 저장소 URL과 태그(`submission-1`)를 보냅니다. 고쳐서 다시 제출하면 `submission-2`처럼 새 태그를 만들고 다시 알립니다.
 
-**ZIP에 들어가는 것** (폴더 하나 `<world-id>-<version>/`):
+강사는 태그가 가리키는 그 커밋을 받아 리뷰합니다. 저장소의 소유권과 공개 여부는 언제나 여러분이 정합니다.
 
-| 구분 | 파일 |
-|---|---|
-| World 원본 | `world.yaml`, `seed.yaml`, `.superwork/schema-version` |
-| 여러분의 생각과 예측 | `assignment/`, `scenarios/` |
-| 검증 결과 | `validation-summary.txt`(패키저가 만듦), 여러분의 `evidence/` |
-| 제출 메타데이터 | `SUBMISSION.json`: 이름, World id/version/spec, 도구 버전, 파일 목록과 SHA-256 |
+**대안: ZIP 제출** — GitHub를 쓸 수 없다면 `npm run package`로 `submission/<world-id>-<version>-submission.zip`을 만들어 제출 링크로 보냅니다
+(같은 점검 후 SHA-256을 출력합니다). ZIP에는 `world.yaml`, `seed.yaml`, `.superwork/schema-version`, `assignment/`, `scenarios/`,
+`evidence/`, `SUBMISSION.json`(이름 · 트랙 · World id/version/spec · 도구 버전 · 파일별 SHA-256), `validation-summary.txt`만 들어갑니다.
 
-이 폴더와 파일만 들어갑니다. `node_modules/`, `.git/`, `.env` 파일 등은 절대 포함되지 않습니다.
-같은 파일이면 언제나 바이트까지 같은 ZIP이 나오므로, 여러분과 강사가 SHA-256으로 확인할 수 있습니다.
-
-**리뷰 결과는 제출물이 아닙니다.** 강사의 평가는 나중에 리뷰에서 여러분의 ZIP으로부터 만들어집니다.
-
-**World가 여러 개라면?** World마다 따로 제출합니다. `world.id`가 다르면 ZIP 이름이 다르고 독립적으로 리뷰됩니다.
-같은 World의 새 판은 `world.id`를 유지하고 `world.version`을 올립니다.
+**World가 여러 개라면?** World마다 따로 제출합니다. 같은 World의 새 판은 `world.id`를 유지하고 `world.version`을 올립니다.
 
 ### 체크리스트
 
@@ -160,23 +172,26 @@ AGENTS.md                   AI 코딩 도구의 작업 규칙
 - [ ] `assignment/world-fit.md`: 이 업무에 World Model이 필요한 이유 3–6문장
 - [ ] `assignment/entity-decisions.md`: 최종 Entity 3개 이상, Entity가 *아닌* 개념 2개 이상, 각각 이유
 - [ ] `assignment/modeling-decisions.md`: 애매했던 결정 2개 이상 (대안 · 선택 · 이유 · ESTC 영향)
-- [ ] `scenarios/happy-path.yaml`, `scenarios/adversarial.yaml`: 예측과 이유
+- [ ] `assignment/agent-collaboration.md`: 참여자 표, 질문 답변, 에이전트 시나리오
+- [ ] `scenarios/happy-path.yaml`, `scenarios/adversarial.yaml`: 예측과 이유 (에이전트가 자기 결과를 승인하려는 공격 포함)
 - [ ] `assignment/break-fix.md`: 같은 시나리오의 BEFORE → FIX → AFTER
 - [ ] `evidence/`: 수정 전/후 validate 결과
 - [ ] `assignment/reflection.md`
 - [ ] 민감정보 없음
-- [ ] `npm run package` 성공, ZIP 제출 완료
+- [ ] `npm run check` → `READY TO SUBMIT ✓`, push · 태그 · 강사 초대 · 링크 제출 완료
 
-자세한 과제 요건: [`assignment/README.md`](assignment/README.md).
+자세한 과제 요건: [`assignment/README.md`](assignment/README.md) · 리뷰 기준: [`docs/review-criteria.md`](docs/review-criteria.md).
 
-**제출 시 동의 사항.** 제출하면 강사가 제출물을 검토하고, 비공개 Superwork Studio 환경에 가져와 검증 · 실행 · 테스트 · 분석하며,
-1:1 리뷰에서 여러분과 함께 화면에 표시하고 논의하는 것에 동의한 것으로 봅니다. 원본 과제의 소유권은 여러분에게 남습니다.
-여러분, 소속 회사, 고객 또는 개인을 합리적으로 특정할 수 없게 익명화 · 일반화된 학습 내용은 Superwork 제품 개선, 교육, 연구에
-활용될 수 있습니다. 원본 제출물은 공개하지 않습니다. 자세한 조건: [`LICENSE`](LICENSE) 7조.
+**제출 시 동의 사항.** 제출하면 강사가 제출물을 검토하고, 강사의 Superwork 조직(비공개 제품 환경)에 가져와 검증 · 실행 · 테스트 · 분석하며,
+리뷰에서 여러분과 함께 화면에 표시하고 논의하는 것에 동의한 것으로 봅니다. `"cohortSharing": "yes"`이면 가져온 World(정의, 예시 데이터,
+시나리오, 결정 기록)를 Cohort 3 참가자들이 같은 조직 안에서 보고 배울 수 있습니다 — 수정 · 실행 · 승인은 World 소유자와 강사만 할 수 있습니다.
+`"no"`이면 강사만 봅니다. 원본 과제의 소유권은 여러분에게 남습니다. 여러분, 소속 회사, 고객 또는 개인을 합리적으로 특정할 수 없게
+익명화 · 일반화된 학습 내용은 Superwork 제품 개선, 교육, 연구에 활용될 수 있습니다. 원본 제출물은 공개하지 않습니다.
+자세한 조건: [`LICENSE`](LICENSE) 7조.
 
-**AI 보조 리뷰(선택).** `"aiAssistedReview": "yes"`이면 강사가 ZIP 안의 파일을 외부 제공자의 AI 모델로도 분석할 수 있습니다(제공자의
+**AI 보조 리뷰(선택).** `"aiAssistedReview": "yes"`이면 강사가 제출 파일을 외부 제공자의 AI 모델로도 분석할 수 있습니다(제공자의
 상용 API 약관에 따르며, 여러분의 파일은 모델 학습에 쓰이지 않습니다). AI는 발견 사항을 제안할 뿐이고 평가는 강사가 정합니다.
-`"no"`이면 AI 분석 없이 리뷰합니다. 선택은 `SUBMISSION.json`에 기록됩니다.
+`"no"`이면 AI 분석 없이 리뷰합니다.
 
 ---
 

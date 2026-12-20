@@ -1,15 +1,16 @@
 {
   "name": "superwork-world-starter",
   "private": true,
-  "version": "2.0.0",
-  "description": "Superwork World Starter, Cohort 2 edition: model a World, validate it, desk-check scenarios, package a submission.",
+  "version": "3.0.0",
+  "description": "Superwork World Starter, Cohort 3 edition: model your own Business World (ESTC + Agent collaboration), validate it, desk-check scenarios, submit through GitHub.",
   "scripts": {
     "validate": "superwork validate",
     "summary": "superwork validate --summary",
     "explain": "superwork explain",
     "export": "superwork export --out dist/",
     "evidence": "superwork validate --summary > evidence/validate-summary.txt",
-    "package": "node scripts/package-submission.mjs"
+    "package": "node scripts/package-submission.mjs",
+    "check": "node scripts/package-submission.mjs --check"
   },
   "dependencies": {
     "@superwork/cli": "1.1.1",
