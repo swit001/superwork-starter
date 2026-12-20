@@ -1,4 +1,4 @@
-# Superwork World Starter, Cohort 3 Edition (v3.0.0)
+# Superwork World Starter, Cohort 3 Edition (v3.0.1)
 
 > **AI proposes. World decides. Runtime commits.**
 
@@ -30,7 +30,7 @@ record why you decided what you decided.
 ## 0. Set up (10 minutes)
 
 ```bash
-git clone --branch cohort3-v3.0.0 https://github.com/swit001/superwork-starter.git my-world
+git clone --branch cohort3-v3.0.1 https://github.com/swit001/superwork-starter.git my-world
 cd my-world
 npm install
 npm run validate          # the template must pass as it is: "Your world has no issues. ✓"
@@ -59,7 +59,7 @@ The repository stays yours. At submission you invite the instructor as a collabo
 | `npm run explain -- <topic>` | Language help. Topics: `states`, `transitions`, `constraints`, `expressions` |
 | `npm run export` | Writes a normalized copy and `summary.json` to `dist/` |
 | `npm run evidence` | Saves the summary to `evidence/validate-summary.txt` |
-| `npm run check` | Pre-submission check: validation, `submission-info.json`, included files, secret scan. Ends with `READY TO SUBMIT ✓` |
+| `npm run check` | Pre-submission check: validation, scenario files (readable YAML; record, actor and transition exist; ALLOW/DENY), `submission-info.json`, included files, secret scan. Ends with `READY TO SUBMIT ✓` |
 | `npm run package` | (ZIP submission) the same checks, then builds your submission ZIP in `submission/` (see [Submit](#5-submit)) |
 
 The tools are the published packages `@superwork/cli` 1.1.1 and `@superwork/world-spec` 1.1.1 (pinned exactly in `package.json`; language

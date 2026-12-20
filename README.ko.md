@@ -1,4 +1,4 @@
-# Superwork World Starter, Cohort 3 Edition (v3.0.0)
+# Superwork World Starter, Cohort 3 Edition (v3.0.1)
 
 > **AI proposes. World decides. Runtime commits.** — AI는 제안하고, World가 판정하고, Runtime이 커밋합니다.
 
@@ -28,7 +28,7 @@ English: [README.md](README.md)
 ## 0. 시작하기 (10분)
 
 ```bash
-git clone --branch cohort3-v3.0.0 https://github.com/swit001/superwork-starter.git my-world
+git clone --branch cohort3-v3.0.1 https://github.com/swit001/superwork-starter.git my-world
 cd my-world
 npm install
 npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Your world has no issues. ✓"
@@ -57,7 +57,7 @@ git push -u origin main
 | `npm run explain -- <topic>` | 언어 도움말. 주제: `states`, `transitions`, `constraints`, `expressions` |
 | `npm run export` | 정규화한 사본과 `summary.json`을 `dist/`에 씁니다 |
 | `npm run evidence` | 요약을 `evidence/validate-summary.txt`로 저장합니다 |
-| `npm run check` | 제출 전 점검: 검증 · `submission-info.json` · 포함 파일 · 비밀값 검사. 끝에 `READY TO SUBMIT ✓` |
+| `npm run check` | 제출 전 점검: 검증 · 시나리오 파일(YAML 형식, record · 행위자 · transition 존재, ALLOW/DENY) · `submission-info.json` · 포함 파일 · 비밀값 검사. 끝에 `READY TO SUBMIT ✓` |
 | `npm run package` | (ZIP 제출 시) 같은 점검 후 제출 ZIP을 `submission/`에 만듭니다 ([제출](#5-제출) 참고) |
 
 도구는 공개 배포된 `@superwork/cli` 1.1.1과 `@superwork/world-spec` 1.1.1입니다(`package.json`에 정확한 버전으로 고정, 언어는 `superwork.world/v1`).

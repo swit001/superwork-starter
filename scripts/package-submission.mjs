@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
 const CHECK_ONLY = process.argv.includes("--check");
-const EDITION = "cohort3-3.0.0";
+const EDITION = "cohort3-3.0.1";
 const fail = (msg) => { console.error(`\n✗ ${msg}\n`); process.exit(1); };
 
 // ── 1. validation through the installed CLI ─────────────────────────────────
@@ -90,6 +90,34 @@ for (const d of DIRS) if (existsSync(join(ROOT, d))) walk(d);
 files.sort();
 if (!files.includes("seed.yaml")) console.warn("! seed.yaml is missing: your scenarios have no starting records.");
 
+// ── 3b. scenarios must be readable and name what the World declares (the instructor runs them as written) ──
+let YAML = null;
+try { YAML = await import("yaml"); } catch { console.warn("! Could not load the YAML reader; scenario files were not checked. Run: npm install"); }
+let scenarioCount = 0;
+if (YAML !== null) {
+  const read = (f) => { try { return YAML.parse(readFileSync(join(ROOT, f), "utf8")) ?? {}; } catch (e) {
+    const where = e.linePos?.[0] ? ` (line ${e.linePos[0].line})` : "";
+    fail(`${f} is not valid YAML${where}: ${String(e.message).split("\n")[0]}\n  Tip: a value containing ": " must be quoted, or written as a block (because: >).`); } };
+  const w = read("world.yaml");
+  const principals = new Set((w.principals ?? []).map((p) => String(p?.id)));
+  const transitions = new Set(Object.keys(w.transitions ?? {}));
+  const seed = files.includes("seed.yaml") ? read("seed.yaml") : {};
+  const records = new Set((seed.records ?? []).map((r) => String(r?.id)));
+  for (const f of files.filter((x) => /^scenarios\/[^/]+\.ya?ml$/.test(x))) {
+    const sc = read(f).scenario;
+    if (!sc || !Array.isArray(sc.steps) || sc.steps.length === 0) fail(`${f}: needs "scenario:" with at least one step (scenarios/README.md).`);
+    if (!records.has(String(sc.record))) fail(`${f}: record "${sc.record}" is not a record id in seed.yaml.`);
+    sc.steps.forEach((st, i) => {
+      const at = `${f}, step ${i + 1}`;
+      if (!principals.has(String(st?.as))) fail(`${at}: "as: ${st?.as}" is not a principal declared in world.yaml.`);
+      if (!transitions.has(String(st?.transition))) fail(`${at}: "transition: ${st?.transition}" is not a transition in world.yaml.`);
+      if (!["ALLOW", "DENY"].includes(String(st?.expect).toUpperCase())) fail(`${at}: "expect" must be ALLOW or DENY (your prediction).`);
+    });
+    scenarioCount++;
+  }
+  if (scenarioCount === 0) fail("No scenarios found in scenarios/. Add your happy-path and adversarial scenarios.");
+}
+
 // ── 4. secret-shaped content stops the packaging ────────────────────────────
 const SECRET = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "a private key"],
@@ -131,7 +159,7 @@ const manifest = {
 };
 if (CHECK_ONLY) {
   console.log(summaryText);
-  console.log(`\n✓ READY TO SUBMIT — ${worldId} ${worldVersion} · ${entries.length} files · track ${track} · ${EDITION}`);
+  console.log(`\n✓ READY TO SUBMIT — ${worldId} ${worldVersion} · ${entries.length} files · ${scenarioCount} scenarios · track ${track} · ${EDITION}`);
   console.log(repository ? `  GitHub submission: push, then send ${repository} (README, section 5).` : "  ZIP submission: run npm run package (README, section 5).");
   process.exit(0);
 }
