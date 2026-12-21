@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
 const CHECK_ONLY = process.argv.includes("--check");
-const EDITION = "cohort3-3.0.1";
+const EDITION = "cohort3-3.0.2";
 const fail = (msg) => { console.error(`\n✗ ${msg}\n`); process.exit(1); };
 
 // ── 1. validation through the installed CLI ─────────────────────────────────

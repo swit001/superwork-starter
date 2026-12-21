@@ -1,7 +1,7 @@
 {
   "name": "superwork-world-starter",
   "private": true,
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Superwork World Starter, Cohort 3 edition: model your own Business World (ESTC + Agent collaboration), validate it, desk-check scenarios, submit through GitHub.",
   "scripts": {
     "validate": "superwork validate",

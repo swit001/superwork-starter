@@ -1,4 +1,4 @@
-# Superwork World Starter, Cohort 3 Edition (v3.0.1)
+# Superwork World Starter, Cohort 3 Edition (v3.0.2)
 
 > **AI proposes. World decides. Runtime commits.**
 
@@ -30,7 +30,7 @@ record why you decided what you decided.
 ## 0. Set up (10 minutes)
 
 ```bash
-git clone --branch cohort3-v3.0.1 https://github.com/swit001/superwork-starter.git my-world
+git clone --branch cohort3-v3.0.2 https://github.com/swit001/superwork-starter.git my-world
 cd my-world
 npm install
 npm run validate          # the template must pass as it is: "Your world has no issues. ✓"
@@ -38,13 +38,23 @@ npm run validate          # the template must pass as it is: "Your world has no 
 
 Check your tools first if something fails: `node --version` (20 or newer), `git --version`. See [Troubleshooting](#7-troubleshooting).
 
-Create a **private repository** in your account and push your work to it — it becomes your submission repository:
+> A warning like `warning: refs/tags/cohort3-v3.0.2 … is not a commit!` is normal: git prints it when you clone a tag.
+
+Then create a **private repository in your own account** and push your work to it — it becomes your submission repository.
+
+1. On GitHub: **New repository** → a name (for example `my-world`) → **Private** → do **not** add a README, .gitignore or license (an empty
+   repository) → Create.
+2. In the terminal (replace `<you>` / `<repository>`):
 
 ```bash
 git checkout -b main                                   # you cloned a tag, so start a main branch
-git remote set-url origin https://github.com/<you>/<repository>.git
+git remote set-url origin https://github.com/<you>/<repository>.git   # origin is now your repository
+git remote -v                                          # both lines must show your repository
 git push -u origin main
 ```
+
+Never push to the official Starter repository (`swit001/superwork-starter`) — you have no access to it anyway. Create a new private
+repository rather than a fork: a fork of a public repository cannot be made private. Your repository never needs to be public.
 
 The repository stays yours. At submission you invite the instructor as a collaborator (Read is enough; see [Submit](#5-submit)).
 
@@ -153,7 +163,8 @@ AGENTS.md                   rules for your AI coding tool
 
    ```bash
    git add -A && git commit -m "Cohort 3 submission"
-   git tag submission-1 && git push origin main --tags
+   git push origin main
+   git tag submission-1 && git push origin submission-1     # push only the submission tag
    ```
 5. In your GitHub repository, **Settings → Collaborators**: invite the instructor's account (announced by the instructor); Read is enough.
 6. Send the repository URL and the tag (`submission-1`) through the submission link. To resubmit, tag `submission-2` and send it again.
@@ -217,6 +228,8 @@ When validation fails, **fix the World, not the validator.** When BREAK finds a 
 | `npm run package`: "world.id is still the template value" | Set your own `world.id` in `world.yaml` |
 | `npm run package`: "Fill in your name" | Edit `submission-info.json` |
 | `npm run package`: "looks like it contains …" | Remove the secret from that file (rotate it if it was real), package again |
+| `git push`: `Permission to swit001/superwork-starter.git denied` | You pushed to the official Starter repository. Point origin at your repository with `git remote set-url origin …` (section 0), then push again |
+| `git clone`: `… is not a commit!` warning | Normal: git prints it when you clone a tag. Carry on |
 | A scenario's record or actor is "not found" at the review | `record` must be an id in `seed.yaml`, `as` a principal id, `transition` a transition name |
 
 ---

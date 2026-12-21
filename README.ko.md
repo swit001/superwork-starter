@@ -1,4 +1,4 @@
-# Superwork World Starter, Cohort 3 Edition (v3.0.1)
+# Superwork World Starter, Cohort 3 Edition (v3.0.2)
 
 > **AI proposes. World decides. Runtime commits.** — AI는 제안하고, World가 판정하고, Runtime이 커밋합니다.
 
@@ -28,7 +28,7 @@ English: [README.md](README.md)
 ## 0. 시작하기 (10분)
 
 ```bash
-git clone --branch cohort3-v3.0.1 https://github.com/swit001/superwork-starter.git my-world
+git clone --branch cohort3-v3.0.2 https://github.com/swit001/superwork-starter.git my-world
 cd my-world
 npm install
 npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Your world has no issues. ✓"
@@ -36,13 +36,22 @@ npm run validate          # 템플릿 그대로 통과해야 정상입니다: "Y
 
 실패하면 먼저 도구를 확인하세요: `node --version`(20 이상), `git --version`. [문제 해결](#7-문제-해결) 참고.
 
-여러분 계정에 **비공개(Private) 저장소**를 하나 만들고 작업을 push 하세요 — 이것이 제출 저장소가 됩니다:
+> `warning: refs/tags/cohort3-v3.0.2 … is not a commit!` 같은 경고가 보여도 정상입니다 (태그로 받을 때 git이 표시합니다).
+
+그다음 **여러분 계정에 비공개(Private) 저장소**를 만들어 작업을 push 하세요 — 이것이 제출 저장소가 됩니다.
+
+1. GitHub에서 **New repository** → 이름(예: `my-world`) → **Private** 선택 → README · .gitignore · license는 **추가하지 않음**(빈 저장소) → Create.
+2. 터미널에서 (`<여러분>`/`<저장소>`를 바꾸세요):
 
 ```bash
 git checkout -b main                                   # 태그에서 받았으므로 main 브랜치를 새로 만듭니다
-git remote set-url origin https://github.com/<여러분>/<저장소>.git
+git remote set-url origin https://github.com/<여러분>/<저장소>.git   # 이제 origin은 여러분의 저장소입니다
+git remote -v                                          # 두 줄 모두 여러분의 저장소 주소인지 확인
 git push -u origin main
 ```
+
+공식 Starter 저장소(`swit001/superwork-starter`)에는 push 하지 않습니다 — 권한도 없습니다. Fork 대신 이렇게 새 비공개 저장소를
+만드는 이유는, Fork는 공개 저장소에서 비공개로 바꿀 수 없기 때문입니다. 저장소를 공개할 필요는 없습니다.
 
 저장소는 여러분 소유로 남습니다. 제출할 때 강사를 collaborator(읽기 권한이면 충분)로 초대합니다 ([5. 제출](#5-제출)).
 
@@ -153,7 +162,8 @@ AGENTS.md                   AI 코딩 도구의 작업 규칙
 
    ```bash
    git add -A && git commit -m "Cohort 3 submission"
-   git tag submission-1 && git push origin main --tags
+   git push origin main
+   git tag submission-1 && git push origin submission-1     # 제출 태그만 push 합니다
    ```
 5. GitHub 저장소 **Settings → Collaborators**에서 강사 계정(강사가 안내)을 초대합니다(Read 권한이면 충분).
 6. 제출 링크로 저장소 URL과 태그(`submission-1`)를 보냅니다. 고쳐서 다시 제출하면 `submission-2`처럼 새 태그를 만들고 다시 알립니다.
@@ -215,6 +225,8 @@ AGENTS.md                   AI 코딩 도구의 작업 규칙
 | `npm run package`: "world.id is still the template value" | `world.yaml`에 고유한 `world.id`를 정합니다 |
 | `npm run package`: "Fill in your name" | `submission-info.json`을 채웁니다 |
 | `npm run package`: "looks like it contains …" | 그 파일에서 비밀값을 지우고(실제 값이었다면 교체하고) 다시 패키징합니다 |
+| `git push`: `Permission to swit001/superwork-starter.git denied` | 공식 Starter 저장소로 push 하려 한 것입니다. 0장의 `git remote set-url origin …`으로 여러분의 저장소를 지정한 뒤 다시 push 합니다 |
+| `git clone`: `… is not a commit!` 경고 | 정상입니다. 태그로 받을 때 git이 표시하는 경고이며 그대로 진행합니다 |
 | 리뷰에서 시나리오의 레코드나 행위자를 찾지 못함 | `record`는 `seed.yaml`의 id, `as`는 principal id, `transition`은 transition 이름이어야 합니다 |
 
 ---
